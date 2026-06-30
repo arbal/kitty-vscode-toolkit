@@ -142,12 +142,22 @@ export class KittyDiagnosticProvider implements vscode.Disposable {
         break;
 
       case "color":
-        // Valid color formats: #rrggbb, #rrggbbaa, named color "none"
-        if (value !== "none" && !/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(value)) {
+        // Valid color formats: #rrggbb, #rrggbbaa, named colors
+        const validNamedColors = [
+          "none",
+          "background",
+          "system",
+          "light",
+          "dark",
+        ];
+        if (
+          !validNamedColors.includes(value) &&
+          !/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(value)
+        ) {
           diagnostics.push(
             this.createDiagnostic(
               range,
-              `Invalid color value for "${opt.name}": "${value}". Expected #rrggbb, #rrggbbaa, or "none"`,
+              `Invalid color value for "${opt.name}": "${value}". Expected #rrggbb, #rrggbbaa, or a valid keyword (none, background, system, light, dark)`,
               vscode.DiagnosticSeverity.Warning,
             ),
           );

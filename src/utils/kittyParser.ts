@@ -38,22 +38,27 @@ export function getKittyContext(
     return ctx;
   }
 
-  // Split line into key and value at the first space
-  const spaceIndex = trimmed.indexOf(" ");
-  if (spaceIndex === -1) {
-    // Only a key, no value yet
-    ctx.currentKey = trimmed;
-    return ctx;
-  }
-
-  ctx.currentKey = trimmed.substring(0, spaceIndex);
-  ctx.currentValue = trimmed.substring(spaceIndex + 1);
-
-  // Determine if cursor is in the value portion
-  // Find the position of the first space in the original (non-trimmed) line
   const leadingSpaces = lineText.length - lineText.trimStart().length;
-  const keyEndPos = leadingSpaces + spaceIndex;
-  ctx.inValue = position.character > keyEndPos;
+  // Find the first space in the trimmed string to separate key/value
+  const spaceIndexInTrimmed = trimmed.indexOf(" ");
+
+  if (spaceIndexInTrimmed === -1) {
+    // Only a key
+    ctx.currentKey = trimmed;
+    // But if there's a space after the key, we're in the value area
+    const firstSpaceIndexInLine = lineText.indexOf(" ", leadingSpaces);
+    if (
+      firstSpaceIndexInLine !== -1 &&
+      position.character > firstSpaceIndexInLine
+    ) {
+      ctx.inValue = true;
+    }
+  } else {
+    ctx.currentKey = trimmed.substring(0, spaceIndexInTrimmed);
+    ctx.currentValue = trimmed.substring(spaceIndexInTrimmed + 1);
+    const keyEndPos = leadingSpaces + spaceIndexInTrimmed;
+    ctx.inValue = position.character > keyEndPos;
+  }
 
   // Check for special directives
   ctx.isMapLine = ctx.currentKey === "map" || ctx.currentKey === "mouse_map";
