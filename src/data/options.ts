@@ -49,6 +49,27 @@ export const kittyOptions: KittyOption[] = [
     category: "Fonts",
   },
   {
+    name: "adjust_line_height",
+    type: "string",
+    default: "0",
+    description: "Adjust the line height.",
+    category: "Fonts",
+  },
+  {
+    name: "adjust_column_width",
+    type: "string",
+    default: "0",
+    description: "Adjust the cell width.",
+    category: "Fonts",
+  },
+  {
+    name: "adjust_baseline",
+    type: "string",
+    default: "0",
+    description: "Adjust the baseline.",
+    category: "Fonts",
+  },
+  {
     name: "force_ltr",
     type: "boolean",
     default: "no",
@@ -131,7 +152,7 @@ export const kittyOptions: KittyOption[] = [
   },
   {
     name: "text_fg_override_threshold",
-    type: "number",
+    type: "string",
     default: "0",
     description:
       "Luminosity threshold below which the foreground color is overridden. 0 disables.",
@@ -143,7 +164,8 @@ export const kittyOptions: KittyOption[] = [
     name: "cursor",
     type: "color",
     default: "#cccccc",
-    description: "Default cursor color. If set to `none`, uses a reverse video effect.",
+    description:
+      "Default cursor color. If set to `none`, uses a reverse video effect.",
     category: "Cursor",
   },
   {
@@ -166,7 +188,8 @@ export const kittyOptions: KittyOption[] = [
     name: "cursor_shape_unfocused",
     type: "enum",
     default: "hollow",
-    description: "The shape of the cursor when the terminal window is not focused.",
+    description:
+      "The shape of the cursor when the terminal window is not focused.",
     values: ["hollow", "block", "beam", "underline", "unchanged"],
     category: "Cursor",
   },
@@ -310,7 +333,8 @@ export const kittyOptions: KittyOption[] = [
     name: "scrollbar_hitbox_expansion",
     type: "number",
     default: "0.25",
-    description: "Extra width added to the scrollbar hitbox for easier clicking.",
+    description:
+      "Extra width added to the scrollbar hitbox for easier clicking.",
     category: "Scrollback",
   },
   {
@@ -392,7 +416,8 @@ export const kittyOptions: KittyOption[] = [
     name: "pixel_scroll",
     type: "boolean",
     default: "yes",
-    description: "Enable pixel-level scrolling for smooth scroll on supported hardware.",
+    description:
+      "Enable pixel-level scrolling for smooth scroll on supported hardware.",
     category: "Scrollback",
   },
   {
@@ -611,7 +636,7 @@ export const kittyOptions: KittyOption[] = [
   },
   {
     name: "visual_bell_duration",
-    type: "number",
+    type: "string",
     default: "0.0",
     description:
       "Duration of the visual bell flash in seconds. Set to 0 to disable.",
@@ -645,8 +670,7 @@ export const kittyOptions: KittyOption[] = [
     name: "command_on_bell",
     type: "string",
     default: "none",
-    description:
-      "Command to run when the bell sounds. Use `none` to disable.",
+    description: "Command to run when the bell sounds. Use `none` to disable.",
     category: "Terminal Bell",
   },
   {
@@ -752,10 +776,9 @@ export const kittyOptions: KittyOption[] = [
   },
   {
     name: "window_margin_width",
-    type: "number",
+    type: "string",
     default: "0",
-    description:
-      "Margin width in points around the edges of the OS window.",
+    description: "Margin width in points around the edges of the OS window.",
     category: "Window Layout",
   },
   {
@@ -768,7 +791,7 @@ export const kittyOptions: KittyOption[] = [
   },
   {
     name: "window_padding_width",
-    type: "number",
+    type: "string",
     default: "0",
     description:
       "Padding width in points between the window border and the cell area.",
@@ -878,6 +901,14 @@ export const kittyOptions: KittyOption[] = [
     default: "0",
     description:
       "Scale of the window logo as a percentage of the window size. 0 means auto-scale.",
+    category: "Window Layout",
+  },
+  {
+    name: "resize_draw_strategy",
+    type: "enum",
+    default: "static",
+    description: "What to draw when the window is resizing.",
+    values: ["static", "scale", "blank"],
     category: "Window Layout",
   },
   {
@@ -1045,16 +1076,14 @@ export const kittyOptions: KittyOption[] = [
     name: "tab_bar_min_tabs",
     type: "number",
     default: "2",
-    description:
-      "Minimum number of tabs before the tab bar is shown.",
+    description: "Minimum number of tabs before the tab bar is shown.",
     category: "Tab Bar",
   },
   {
     name: "tab_switch_strategy",
     type: "enum",
     default: "previous",
-    description:
-      "Which tab to switch to when the current tab is closed.",
+    description: "Which tab to switch to when the current tab is closed.",
     values: ["previous", "left", "right", "last"],
     category: "Tab Bar",
   },
@@ -1101,8 +1130,7 @@ export const kittyOptions: KittyOption[] = [
   {
     name: "tab_title_template",
     type: "string",
-    default:
-      "{fmt.fg.red}{bell_symbol}{activity_symbol}{fmt.fg.tab}{title}",
+    default: "{fmt.fg.red}{bell_symbol}{activity_symbol}{fmt.fg.tab}{title}",
     description:
       "Template for tab titles. Supports {title}, {index}, {bell_symbol}, {activity_symbol} and fmt variables.",
     category: "Tab Bar",
@@ -1179,8 +1207,7 @@ export const kittyOptions: KittyOption[] = [
     name: "tab_bar_drag_threshold",
     type: "number",
     default: "5",
-    description:
-      "Minimum distance in pixels to drag before reordering tabs.",
+    description: "Minimum distance in pixels to drag before reordering tabs.",
     category: "Tab Bar",
   },
 
@@ -1244,15 +1271,21 @@ export const kittyOptions: KittyOption[] = [
     type: "enum",
     default: "tiled",
     description: "How to lay out the background image.",
-    values: ["mirror-tiled", "scaled", "tiled", "clamped", "centered", "cscaled"],
+    values: [
+      "mirror-tiled",
+      "scaled",
+      "tiled",
+      "clamped",
+      "centered",
+      "cscaled",
+    ],
     category: "Colors",
   },
   {
     name: "background_image_linear",
     type: "boolean",
     default: "no",
-    description:
-      "Use linear interpolation when scaling the background image.",
+    description: "Use linear interpolation when scaling the background image.",
     category: "Colors",
   },
   {
@@ -1267,8 +1300,7 @@ export const kittyOptions: KittyOption[] = [
     name: "background_tint_gaps",
     type: "number",
     default: "1.0",
-    description:
-      "How much to tint the background in window gaps (0.0 to 1.0).",
+    description: "How much to tint the background in window gaps (0.0 to 1.0).",
     category: "Colors",
   },
   {
@@ -1304,6 +1336,13 @@ export const kittyOptions: KittyOption[] = [
     category: "Advanced",
   },
   {
+    name: "auto_reload_config",
+    type: "string",
+    default: "no",
+    description: "Automatically reload configuration files when they change.",
+    category: "Advanced",
+  },
+  {
     name: "editor",
     type: "string",
     default: ".",
@@ -1315,8 +1354,7 @@ export const kittyOptions: KittyOption[] = [
     name: "close_on_child_death",
     type: "boolean",
     default: "no",
-    description:
-      "Close the window when the child process (shell) exits.",
+    description: "Close the window when the child process (shell) exits.",
     category: "Advanced",
   },
   {
@@ -1333,15 +1371,24 @@ export const kittyOptions: KittyOption[] = [
     default: "no",
     description:
       "Allow other programs to control kitty via the remote control protocol.",
-    values: ["yes", "y", "true", "no", "n", "false", "socket-only", "socket", "password"],
+    values: [
+      "yes",
+      "y",
+      "true",
+      "no",
+      "n",
+      "false",
+      "socket-only",
+      "socket",
+      "password",
+    ],
     category: "Advanced",
   },
   {
     name: "listen_on",
     type: "string",
     default: "none",
-    description:
-      "Socket path for remote control. Set to `none` to disable.",
+    description: "Socket path for remote control. Set to `none` to disable.",
     category: "Advanced",
   },
   {
@@ -1404,8 +1451,7 @@ export const kittyOptions: KittyOption[] = [
     name: "file_transfer_confirmation_bypass",
     type: "string",
     default: "",
-    description:
-      "Password to bypass file transfer confirmation dialogs.",
+    description: "Password to bypass file transfer confirmation dialogs.",
     category: "Advanced",
   },
   {
@@ -1453,16 +1499,14 @@ export const kittyOptions: KittyOption[] = [
     name: "term",
     type: "string",
     default: "xterm-kitty",
-    description:
-      "Value of the TERM environment variable set in the terminal.",
+    description: "Value of the TERM environment variable set in the terminal.",
     category: "Advanced",
   },
   {
     name: "terminfo_type",
     type: "enum",
     default: "path",
-    description:
-      "How to set the terminfo for child processes.",
+    description: "How to set the terminfo for child processes.",
     values: ["path", "direct", "none"],
     category: "Advanced",
   },
@@ -1479,7 +1523,7 @@ export const kittyOptions: KittyOption[] = [
     type: "string",
     default: "",
     description:
-      "Define custom menu entries. Can be specified multiple times. Syntax: `menu_map global \"Menu/Item\" action`.",
+      'Define custom menu entries. Can be specified multiple times. Syntax: `menu_map global "Menu/Item" action`.',
     category: "Advanced",
   },
 
@@ -1542,8 +1586,7 @@ export const kittyOptions: KittyOption[] = [
     name: "macos_traditional_fullscreen",
     type: "boolean",
     default: "no",
-    description:
-      "Use traditional (non-native) fullscreen mode on macOS.",
+    description: "Use traditional (non-native) fullscreen mode on macOS.",
     category: "OS Specific Tweaks",
   },
   {
@@ -1566,7 +1609,8 @@ export const kittyOptions: KittyOption[] = [
     name: "macos_custom_beam_cursor",
     type: "boolean",
     default: "no",
-    description: "Use a custom beam cursor on macOS instead of the system default.",
+    description:
+      "Use a custom beam cursor on macOS instead of the system default.",
     category: "OS Specific Tweaks",
   },
   {
@@ -1581,8 +1625,7 @@ export const kittyOptions: KittyOption[] = [
     name: "linux_display_server",
     type: "enum",
     default: "auto",
-    description:
-      "Which display server to use on Linux.",
+    description: "Which display server to use on Linux.",
     values: ["auto", "wayland", "x11"],
     category: "OS Specific Tweaks",
   },
@@ -1670,8 +1713,7 @@ for (let i = 1; i <= 3; i++) {
 export const kittyDirectives = [
   {
     name: "map",
-    description:
-      "Define a keyboard shortcut. Syntax: `map key action`",
+    description: "Define a keyboard shortcut. Syntax: `map key action`",
     category: "Directives",
   },
   {
@@ -1688,8 +1730,7 @@ export const kittyDirectives = [
   },
   {
     name: "globinclude",
-    description:
-      "Include config files matching a glob pattern.",
+    description: "Include config files matching a glob pattern.",
     category: "Directives",
   },
   {

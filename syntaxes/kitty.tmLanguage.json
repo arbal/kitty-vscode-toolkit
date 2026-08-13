@@ -3,12 +3,24 @@
   "name": "Kitty Config",
   "scopeName": "source.kitty",
   "patterns": [
-    { "include": "#comment" },
-    { "include": "#include-directive" },
-    { "include": "#map-directive" },
-    { "include": "#mouse-map-directive" },
-    { "include": "#env-directive" },
-    { "include": "#key-value" }
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#include-directive"
+    },
+    {
+      "include": "#map-directive"
+    },
+    {
+      "include": "#mouse-map-directive"
+    },
+    {
+      "include": "#env-directive"
+    },
+    {
+      "include": "#key-value"
+    }
   ],
   "repository": {
     "comment": {
@@ -18,18 +30,28 @@
     "include-directive": {
       "match": "^\\s*(include|globinclude)\\s+(.+)$",
       "captures": {
-        "1": { "name": "keyword.control.directive.kitty" },
-        "2": { "name": "string.unquoted.path.kitty" }
+        "1": {
+          "name": "keyword.control.directive.kitty"
+        },
+        "2": {
+          "name": "string.unquoted.path.kitty"
+        }
       }
     },
     "map-directive": {
       "match": "^\\s*(map)\\s+(\\S+)\\s+(.+)$",
       "captures": {
-        "1": { "name": "keyword.control.directive.kitty" },
-        "2": { "name": "entity.name.tag.keybinding.kitty" },
+        "1": {
+          "name": "keyword.control.directive.kitty"
+        },
+        "2": {
+          "name": "entity.name.tag.keybinding.kitty"
+        },
         "3": {
           "patterns": [
-            { "include": "#action" }
+            {
+              "include": "#action"
+            }
           ]
         }
       }
@@ -37,10 +59,14 @@
     "mouse-map-directive": {
       "match": "^\\s*(mouse_map)\\s+(.+)$",
       "captures": {
-        "1": { "name": "keyword.control.directive.kitty" },
+        "1": {
+          "name": "keyword.control.directive.kitty"
+        },
         "2": {
           "patterns": [
-            { "include": "#action" }
+            {
+              "include": "#action"
+            }
           ]
         }
       }
@@ -48,9 +74,15 @@
     "env-directive": {
       "match": "^\\s*(env)\\s+([A-Za-z_][A-Za-z0-9_]*)=(.*)",
       "captures": {
-        "1": { "name": "keyword.control.directive.kitty" },
-        "2": { "name": "variable.other.env.kitty" },
-        "3": { "name": "string.unquoted.value.kitty" }
+        "1": {
+          "name": "keyword.control.directive.kitty"
+        },
+        "2": {
+          "name": "variable.other.env.kitty"
+        },
+        "3": {
+          "name": "string.unquoted.value.kitty"
+        }
       }
     },
     "key-value": {
@@ -58,16 +90,28 @@
       "captures": {
         "1": {
           "patterns": [
-            { "include": "#known-key" }
+            {
+              "include": "#known-key"
+            }
           ]
         },
         "2": {
           "patterns": [
-            { "include": "#color-value" },
-            { "include": "#boolean-value" },
-            { "include": "#number-value" },
-            { "include": "#special-keyword" },
-            { "include": "#string-value" }
+            {
+              "include": "#color-value"
+            },
+            {
+              "include": "#boolean-value"
+            },
+            {
+              "include": "#number-value"
+            },
+            {
+              "include": "#special-keyword"
+            },
+            {
+              "include": "#string-value"
+            }
           ]
         }
       }
@@ -75,7 +119,7 @@
     "known-key": {
       "patterns": [
         {
-          "match": "\\b(font_family|bold_font|italic_font|bold_italic_font|font_size|force_ltr|symbol_map|narrow_symbols|disable_ligatures|font_features|modify_font|box_drawing_scale|undercurl_style|underline_exclusion|text_composition_strategy|text_fg_override_threshold)\\b",
+          "match": "\\b(adjust_line_height|adjust_column_width|adjust_baseline|font_family|bold_font|italic_font|bold_italic_font|font_size|force_ltr|symbol_map|narrow_symbols|disable_ligatures|font_features|modify_font|box_drawing_scale|undercurl_style|underline_exclusion|text_composition_strategy|text_fg_override_threshold)\\b",
           "name": "variable.other.key.font.kitty"
         },
         {
@@ -99,7 +143,7 @@
           "name": "variable.other.key.bell.kitty"
         },
         {
-          "match": "\\b(remember_window_size|initial_window_width|initial_window_height|remember_window_position|enabled_layouts|window_resize_step_cells|window_resize_step_lines|window_border_width|draw_minimal_borders|draw_window_borders_for_single_window|window_margin_width|single_window_margin_width|window_padding_width|single_window_padding_width|placement_strategy|active_border_color|inactive_border_color|bell_border_color|inactive_text_alpha|hide_window_decorations|window_logo_path|window_logo_position|window_logo_alpha|window_logo_scale|resize_debounce_time|resize_in_steps|visual_window_select_characters|confirm_os_window_close|window_drag_tolerance|window_title_bar|window_title_bar_min_windows|window_title_template|active_window_title_template|window_title_bar_active_foreground|window_title_bar_active_background|window_title_bar_inactive_foreground|window_title_bar_inactive_background|window_title_bar_align)\\b",
+          "match": "\\b(resize_draw_strategy|remember_window_size|initial_window_width|initial_window_height|remember_window_position|enabled_layouts|window_resize_step_cells|window_resize_step_lines|window_border_width|draw_minimal_borders|draw_window_borders_for_single_window|window_margin_width|single_window_margin_width|window_padding_width|single_window_padding_width|placement_strategy|active_border_color|inactive_border_color|bell_border_color|inactive_text_alpha|hide_window_decorations|window_logo_path|window_logo_position|window_logo_alpha|window_logo_scale|resize_debounce_time|resize_in_steps|visual_window_select_characters|confirm_os_window_close|window_drag_tolerance|window_title_bar|window_title_bar_min_windows|window_title_template|active_window_title_template|window_title_bar_active_foreground|window_title_bar_active_background|window_title_bar_inactive_foreground|window_title_bar_inactive_background|window_title_bar_align)\\b",
           "name": "variable.other.key.window.kitty"
         },
         {
@@ -111,7 +155,7 @@
           "name": "variable.other.key.color.kitty"
         },
         {
-          "match": "\\b(shell|editor|close_on_child_death|remote_control_password|allow_remote_control|listen_on|filter_notification|watcher|exe_search_path|update_check_interval|startup_session|clipboard_control|clipboard_max_size|file_transfer_confirmation_bypass|allow_hyperlinks|shell_integration|allow_cloning|clone_source_strategies|notify_on_cmd_finish|term|terminfo_type|forward_stdio|menu_map)\\b",
+          "match": "\\b(auto_reload_config|shell|editor|close_on_child_death|remote_control_password|allow_remote_control|listen_on|filter_notification|watcher|exe_search_path|update_check_interval|startup_session|clipboard_control|clipboard_max_size|file_transfer_confirmation_bypass|allow_hyperlinks|shell_integration|allow_cloning|clone_source_strategies|notify_on_cmd_finish|term|terminfo_type|forward_stdio|menu_map)\\b",
           "name": "variable.other.key.advanced.kitty"
         },
         {

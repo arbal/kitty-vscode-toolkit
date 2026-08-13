@@ -26,10 +26,7 @@ suite("Completion Provider", () => {
         labels.includes("font_family"),
         `Should include "font_family", got: ${labels.join(", ")}`,
       );
-      assert.ok(
-        labels.includes("font_size"),
-        `Should include "font_size"`,
-      );
+      assert.ok(labels.includes("font_size"), `Should include "font_size"`);
       assert.ok(
         labels.includes("cursor_shape"),
         `Should include "cursor_shape"`,
@@ -85,7 +82,14 @@ suite("Completion Provider", () => {
       const labels = completions.items.map((item) =>
         typeof item.label === "string" ? item.label : item.label.label,
       );
-      const expected = ["fade", "slant", "separator", "powerline", "hidden"];
+      const expected = [
+        "fade",
+        "slant",
+        "separator",
+        "powerline",
+        "hidden",
+        "custom",
+      ];
       for (const val of expected) {
         assert.ok(
           labels.includes(val),
